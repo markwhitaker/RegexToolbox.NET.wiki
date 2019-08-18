@@ -42,6 +42,10 @@ All elements may be added to a group: see [Groups](Groups) for more details on t
 |`AnyCharacter()`|Any character at all, including white space and control characters|`.`|
 |`Whitespace()`|Any white space character (space, tab, newline or carriage return)|`\s`|
 |`NonWhitespace()`|Any non-white space character (including control characters)|`\S`|
+|`Space()`|A space character|` `|
+|`Tab()`|A tab character|`\t`|
+|`LineFeed()`|A line feed character|`\n`|
+|`CarriageReturn()`|A carriage return character|`\r`|
 |`WordCharacter()`|Any letter, decimal digit or underscore|`\w`|
 |`NonWordCharacter()`|Any character that is not a letter, decimal digit or underscore (including white space and control characters)|`\W`|
 
