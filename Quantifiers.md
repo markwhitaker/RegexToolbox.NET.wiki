@@ -37,7 +37,7 @@ Quantifiers can be passed into any element-matching method, or to `EndGroup()` i
 |:---|:---|:---|
 |`ZeroOrMore`|Any number of occurrences of the element or group, including none at all.|`*`|
 |`OneOrMore`|At least one occurrence of the element or group, but no maximum.|`+`|
-|`NoneOrOne`|Either zero or one occurrence of the element or group. For example, `.Text("http").Text("s", RegexQuantifier.NoneOrOne)` will match both `"http"` and `"https"`.|`?`|
+|`ZeroOrOne`|Either zero or one occurrence of the element or group. For example, `.Text("http").Text("s", RegexQuantifier.ZeroOrOne)` will match both `"http"` and `"https"`.|`?`|
 
 ## Methods
 
