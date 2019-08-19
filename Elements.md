@@ -57,7 +57,7 @@ All elements may be added to a group: see [Groups](Groups) for more details on t
 |`RegexText(string text)`|Raw regex text. Reserved regex characters are *not* escaped, so this is only for tinkerers who know what they're doing.|
 |`AnyCharacterFrom(string characters)`|Any of the characters in the supplied string. For example, `AnyCharacterFrom("abc")` will match `"a"`, `"b"` or `"c"`.|
 |`AnyCharacterExcept(string characters)`|Any characters *not* in the supplied string (including white space and control characters). For example, `AnyCharacterExcept("abc")` will match `"1"`, `"d"` or `"&"` but not `"a"`.|
-|`AnyOf(IEnumerable<string> strings)`|Any of the strings supplied, in their entirety. For example, `AnyOf(new []{"Mr", "Mrs", "Ms"})` will match `"Mr"`, `"Mrs"` or `"Ms"` but not `"M"`.|
+|`AnyOf(params string[] strings)`|Any of the strings supplied, in their entirety. For example, `AnyOf("Mr", "Mrs", "Ms")` will match `"Mr"`, `"Mrs"` or `"Ms"` but not `"M"`.|
 
 ## Anchors
 
