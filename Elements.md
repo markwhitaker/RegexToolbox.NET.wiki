@@ -27,14 +27,14 @@ All elements may be added to a group: see [Groups](Groups) for more details on t
 
 |Method|Matches|Raw regex equivalent|
 |:---|:---|:---|
-|`Letter()`|Any letter, uppercase or lowercase|`[a-zA-Z]`|
-|`LowercaseLetter()`|Any lowercase letter|`[a-z]`|
-|`UppercaseLetter()`|Any uppercase letter|`[A-Z]`|
-|`NonLetter()`|Any character that is not a letter (including white space and control characters)|`[^a-zA-Z]`|
+|`Letter()`|Any uppercase or lowercase Unicode letter|`\p{L}`|
+|`LowercaseLetter()`|Any lowercase Unicode letter|`\p{Ll}`|
+|`UppercaseLetter()`|Any uppercase Unicode letter|`\p{Lu}`|
+|`NonLetter()`|Any character that is not a Unicode letter (including white space and control characters)|`\P{L}`|
 |`Digit()`|Any decimal digit (0, 1, 2, 3, 4, 5, 6, 7, 8, 9)|`[0-9]`|
 |`NonDigit()`|Any character that is not a decimal digit (including white space and control characters)|`[^0-9]`|
-|`LetterOrDigit()`|Any letter (uppercase or lowercase) or digit|`[a-zA-Z0-9]`|
-|`NonLetterOrDigit()`|Any character that is *not* a letter or digit (including white space and control characters)|`[^a-zA-Z0-9]`|
+|`LetterOrDigit()`|Any Unicode letter (uppercase or lowercase) or digit|`[\p{L}0-9]`|
+|`NonLetterOrDigit()`|Any character that is *not* a Unicode letter or digit (including white space and control characters)|`[^\p{L}0-9]`|
 |`HexDigit()`|Any hexadecimal digit (uppercase or lowercase letters)|`[a-fA-F0-9]`|
 |`LowercaseHexDigit()`|Any hexadecimal digit (lowercase letters only)|`[a-f0-9]`|
 |`UppercaseHexDigit()`|Any hexadecimal digit (uppercase letters only)|`[A-F0-9]`|
@@ -46,8 +46,8 @@ All elements may be added to a group: see [Groups](Groups) for more details on t
 |`Tab()`|A tab character|`\t`|
 |`LineFeed()`|A line feed character|`\n`|
 |`CarriageReturn()`|A carriage return character|`\r`|
-|`WordCharacter()`|Any letter, decimal digit or underscore|`\w`|
-|`NonWordCharacter()`|Any character that is not a letter, decimal digit or underscore (including white space and control characters)|`\W`|
+|`WordCharacter()`|Any Unicode letter, decimal digit or underscore|`[\p{L}0-9_]`|
+|`NonWordCharacter()`|Any character that is not a Unicode letter, decimal digit or underscore (including white space and control characters)|`[^\p{L}0-9_]`|
 
 ## User-defined text matches
 
