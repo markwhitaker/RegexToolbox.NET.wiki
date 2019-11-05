@@ -7,7 +7,7 @@
 
 ## Overview
 
-If you'd like to take a peep under the hood and see how your regex is being built, step by step, you can now attach a logger of your choice.
+If you'd like to take a peep under the hood and see how your regex is being built, step by step, you can attach a logger to `RegexBuilder`.
 
 ## Attaching a logger
 
