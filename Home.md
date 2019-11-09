@@ -37,7 +37,7 @@ Some things you'll notice straight off the bat:
 
 ## Building the regex
 
-The last step in building your regex is always calling `BuildRegex()`. The building-block methods (`Text()`, `Digit()`, etc.) all return a `RegexBuilder` object so they can be chained, but `buildRegex()` returns a regular C# [`System.Text.RegularExpressions.Regex`](https://msdn.microsoft.com/en-us/library/system.text.regularexpressions.regex(v=vs.110).aspx) object. It also resets the `RegexBuilder` object, so if you really want to you can re-use it to build a new regex.
+The last step in building your regex is always calling `BuildRegex()`. The building-block methods (`Text()`, `Digit()`, etc.) all return a `RegexBuilder` object so they can be chained, but `BuildRegex()` returns a regular C# [`System.Text.RegularExpressions.Regex`](https://msdn.microsoft.com/en-us/library/system.text.regularexpressions.regex(v=vs.110).aspx) object. It also resets the `RegexBuilder` object, so if you really want to you can re-use it to build a new regex.
 
 `BuildRegex()` takes a variable array of `RegexOptions` as a parameter. The available values are as follows:
 
