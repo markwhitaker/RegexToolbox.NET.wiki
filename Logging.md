@@ -48,7 +48,7 @@ RegexBuilder: BuildRegex(): \bRegex(?:Builder|Toolbox)\b
 
 ## Specifying a custom prefix
 
-If you'd prefer a different prefix instead of `RegexBuilder` you can specify that as an extra argument to either version of `AddLogger`:
+If you'd prefer a different prefix instead of `RegexBuilder` you can specify that as an extra argument to either version of `AddLogger()`:
 
 ```c#
 var regex = new RegexBuilder()
