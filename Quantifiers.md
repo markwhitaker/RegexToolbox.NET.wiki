@@ -43,7 +43,7 @@ Quantifiers can be passed into any element-matching method, or to `EndGroup()` i
 
 |Quantifier|Matches|Raw regex equivalent|
 |:---|:---|:---|
-|`Exactly(int times)`|Exactly the specified number of occurrences of the element or group.|`{`_x_`}`|
-|`AtLeast(int minimum)`|At least the specified minimum number of occurrences of the element or group.|`{`_x_`,}`|
-|`NoMoreThan(int maximum)`|No more than the specified maximum number of occurrences of the element or group.|`{0,`_x_`}`|
-|`Between(int minimum, int maximum)`|At least the specified minimum, and no more than the specified maximum, number of occurrences of the element or group.|`{`_x_`,`_y_`}`|
+|`Exactly(int times)`|Exactly the specified number of occurrences of the element or group.|`{x}`|
+|`AtLeast(int minimum)`|At least the specified minimum number of occurrences of the element or group.|`{x,}`|
+|`NoMoreThan(int maximum)`|No more than the specified maximum number of occurrences of the element or group.|`{0,x}`|
+|`Between(int minimum, int maximum)`|At least the specified minimum, and no more than the specified maximum, number of occurrences of the element or group.|`{x,y}`|
