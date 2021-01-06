@@ -11,7 +11,7 @@ The core class of _RegexToolbox.NET_ is `RegexBuilder`. `RegexBuilder` makes it 
 For example, say we want to use a regular expression to match people's names in a text file. We'll define a person's name as two words next to each other, both beginning with a capital letter. Here's how we might do it without using `RegexBuilder`:
 
 ````csharp
-var regex = new Regex(@"\b[A-Z][a-z]+\s+[A-Z][a-z]+\b");
+var regex = new Regex(@"\b[A-Z][a-z]+\s[A-Z][a-z]+\b");
 ````
 
 That's a pretty simple regular expression, but unless you're familiar with the syntax it can still look confusing and be difficult to read, understand and maintain. Here it is again with `RegexBuilder`:
@@ -21,7 +21,7 @@ var regex = new RegexBuilder()
     .WordBoundary()
     .UppercaseLetter()
     .LowercaseLetter(RegexQuantifier.OneOrMore)
-    .Whitespace(RegexQuantifier.OneOrMore)
+    .Whitespace()
     .UppercaseLetter()
     .LowercaseLetter(RegexQuantifier.OneOrMore)
     .WordBoundary()
@@ -57,4 +57,3 @@ The current features of `RegexBuilder` are described in the following pages:
  - [Elements](Elements). These are the building blocks that we make regexes from: things like letters, numbers, whitespace and so on.
  - [Quantifiers](Quantifiers). These are used to match multiple occurrences of an element in a regex.
  - [Groups](Groups). These are used either a) to bunch together a set of elements so you can apply quantifiers to the whole lot, or b) to "remember" part of a regex so you can extract it from the match later. Or both of the above.
- - [Logging](Logging). See what's going on under the hood!

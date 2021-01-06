@@ -16,15 +16,16 @@ Groups are used in a regex for one (or both) of two purposes:
 
 ## Grouping elements for quantifiers
 
-Grouping for quantifiers is pretty self-explanatory. A quantifier passed to the `EndGroup()` method will apply to the whole group. For example, this is a very simple regex to match a normal sentence:
+Grouping for quantifiers is pretty self-explanatory. A quantifier passed to the `Group()`, `NamedGroup()` or `NonCapturingGroup()` methods will apply to the whole group. For example, this is a very simple regex to match a normal sentence:
 
 ````csharp
 var regex = new RegexBuilder()
-    .StartGroup()
-        .WordCharacter(RegexQuantifier.OneOrMore)
-        .Whitespace(RegexQuantifier.OneOrMore)
-    .EndGroup(RegexQuantifier.OneOrMore)
-    .WordCharacter(RegexQuantifier.OneOrMore)
+    .Group(r => r
+        .Letter(RegexQuantifier.OneOrMore)
+        .Whitespace(),
+        RegexQuantifier.OneOrMore
+    )
+    .Letter(RegexQuantifier.OneOrMore)
     .Text(".")
     .BuildRegex();
 ````
@@ -36,9 +37,10 @@ Say we want to match a person's name (two consecutive words each beginning with 
 ````csharp
 var regex = new RegexBuilder()
     .WordBoundary()
-    .StartGroup()
+    .Group(r => r
         .UppercaseLetter()
         .LowercaseLetter(RegexQuantifier.OneOrMore)
+    )
     .EndGroup()
     .Whitespace()
     .UppercaseLetter()
@@ -66,9 +68,10 @@ If you prefer to avoid numerical indices altogether you can also define named gr
 ````csharp
 var regex = new RegexBuilder()
     .WordBoundary()
-    .StartNamedGroup("firstName")
+    .NamedGroup("firstName", r => r
         .UppercaseLetter()
         .LowercaseLetter(RegexQuantifier.OneOrMore)
+    )
     .EndGroup()
     .Whitespace()
     .UppercaseLetter()
@@ -90,12 +93,12 @@ As with raw regexes, `RegexBuilder` allows you to nest groups to arbitrary depth
 ````csharp
 var regex = new RegexBuilder()
     .WordBoundary()
-    .StartGroup()                          // start of group 1
-        .StartGroup()                      // start of group 2
+    .Group(r1 => r1                         // start of group 1
+        .Group(r2 => r2                     // start of group 2
             .UppercaseLetter()
-        .EndGroup()                        // end of group 2
+        )                                   // end of group 2
         .LowercaseLetter(RegexQuantifier.OneOrMore)
-    .EndGroup(RegexQuantifier.OneOrMore)   // end of group 1
+    )                                       // end of group 1
     .WordBoundary()
     .BuildRegex();
 
@@ -111,7 +114,6 @@ if (match.Success)
 
 |Method|Description|Raw regex equivalent|
 |:---|:---|:---|
-|`StartGroup()`|Start a group which can be extracted later by indexing into the `Match.Groups` property with an integer.|`(`|
-|`StartNamedGroup(string name)`|Start a group which can be extracted later by indexing into the `Match.Groups` property with a string.|`(?<`_name_`>`|
-|`StartNonCapturingGroup()`|Start a group which _cannot_ be extracted later from the `Match.Groups` property. This can be useful if you have more than one group in a regex, and you don't want to a group that's purely for quantifiers to disrupt the indices of your capturing groups.|`(?:`|
-|`EndGroup()`|End the current group (the innermost group in the case of nested groups), optionally specifying a quantifier for the group.|`)`|
+|`Group()`|Add a group which can be extracted later by indexing into the `Match.Groups` property with an integer.|`(`...`)`|
+|`NamedGroup()`|Add a group which can be extracted later by indexing into the `Match.Groups` property with a string.|`(?<`_name_`>`...`)`|
+|`NonCapturingGroup()`|Add a group which _cannot_ be extracted later from the `Match.Groups` property. This can be useful if you have more than one group in a regex, and you don't want to a group that's purely for quantifiers to disrupt the indices of your capturing groups.|`(?:`...`)`|
